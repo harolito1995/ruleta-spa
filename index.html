@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleta de Premios - Laura Díaz Nails Spa</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+
+</head>
+<body>
+  <header class="header">
+    <h1>✨ Ruleta de Premios</h1>
+  </header>
+
+  <div class="main-container">
+    <div class="roulette-container">
+      <div class="pointer"></div>
+      <div class="roulette-wheel" id="roulette"></div>
+    </div>
+    <button class="spin-button" id="spinButton">🎀 ¡GIRAR RULETA!</button>
+  </div>
+
+  <div class="modal" id="resultModal">
+    <div class="modal-content">
+      <h2 id="modalHeader">🎉 ¡Felicidades!</h2>
+      <div class="prize-result-text" id="prizeText"></div>
+      <p>¡Presenta este resultado en nuestro spa para reclamar tu premio!</p>
+      <button class="close-button" id="closeModalButton">Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2025 Laura Díaz Nails Spa</footer>
+</body>
+</html>
