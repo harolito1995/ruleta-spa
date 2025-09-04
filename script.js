@@ -27,6 +27,7 @@
         
         this._initAudioContext();
         this._generateRouletteUI();
+        this._checkSpinCooldown();
 
         this.elements.spinButton.addEventListener('click', () => this.spin());
         this.elements.closeModalButton.addEventListener('click', () => this._closeModal());
@@ -38,6 +39,56 @@
         } catch (e) {
           console.log('Audio no soportado');
         }
+      },
+
+      _checkSpinCooldown() {
+        const lastSpinTime = localStorage.getItem('lastSpinTime');
+        if (lastSpinTime) {
+          const timeSinceLastSpin = Date.now() - parseInt(lastSpinTime);
+          const cooldownPeriod = 24 * 60 * 60 * 1000; // 24 horas en milisegundos
+          
+          if (timeSinceLastSpin < cooldownPeriod) {
+            this._disableButton();
+            this._startCooldownTimer(cooldownPeriod - timeSinceLastSpin);
+          }
+        }
+      },
+
+      _disableButton() {
+        this.elements.spinButton.disabled = true;
+        this.elements.spinButton.style.opacity = '0.6';
+        this.elements.spinButton.style.cursor = 'not-allowed';
+      },
+
+      _enableButton() {
+        this.elements.spinButton.disabled = false;
+        this.elements.spinButton.style.opacity = '1';
+        this.elements.spinButton.style.cursor = 'pointer';
+        this.elements.spinButton.textContent = '🎀 ¡GIRAR RULETA!';
+      },
+
+      _startCooldownTimer(remainingTime) {
+        const updateButton = () => {
+          const hours = Math.floor(remainingTime / (1000 * 60 * 60));
+          const minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+          
+          this.elements.spinButton.textContent = `⏰ Próximo giro en: ${hours}h ${minutes}m ${seconds}s`;
+          
+          if (remainingTime <= 0) {
+            this._enableButton();
+            return;
+          }
+          
+          remainingTime -= 1000;
+          setTimeout(updateButton, 1000);
+        };
+        
+        updateButton();
+      },
+
+      _saveSpinTime() {
+        localStorage.setItem('lastSpinTime', Date.now().toString());
       },
 
       _playSpinSound() {
@@ -369,8 +420,11 @@
             this.state.currentRotation = normalizedAngle;
             
             this.state.isSpinning = false;
-            this.elements.spinButton.disabled = false;
-            this.elements.spinButton.textContent = '🎀 ¡GIRAR RULETA!';
+            
+            // Guardar el tiempo del giro y desactivar el botón por 24 horas
+            this._saveSpinTime();
+            this._disableButton();
+            this._startCooldownTimer(24 * 60 * 60 * 1000); // 24 horas
             
             this._launchFireworksConfetti();
             this._playCelebrationSound();
