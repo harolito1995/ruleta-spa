@@ -1,14 +1,12 @@
     const rouletteApp = {
       config: {
         prizes: [
-          { id: 'discount_50', label: '50%\nOFF', color: ['#C8A8D8', '#E6E6FA'] },
+          { id: 'discount_40', label: '40%\nOFF', color: ['#C8A8D8', '#E6E6FA'] },
           { id: 'discount_20', label: '20%\nOFF', color: ['#F4E4E4', '#F8F6F0'] },
           { id: 'discount_30', label: '30%\nOFF', color: ['#E8B4CB', '#FFB3BA'] },
           { id: 'discount_25', label: '25%\nOFF', color: ['#F7E7CE', '#FFF8DC'] },
           { id: 'discount_15', label: '15%\nOFF', color: ['#B5C99A', '#E6E6FA'] },
-          { id: 'discount_5', label: '5%\nOFF', color: ['#F8F6F0', '#F7E7CE'] },
-          { id: 'discount_10', label: '10%\nOFF', color: ['#D4A5A5', '#E8B4B8'] },
-          { id: 'discount_15_duplicate', label: '15%\nOFF', color: ['#FFB3BA', '#F4E4E4'] }
+          { id: 'discount_10', label: '10%\nOFF', color: ['#D4A5A5', '#E8B4B8'] }
         ],
         spinDuration: 5000,
         minSpins: 5,
@@ -373,9 +371,12 @@
 
       _selectWeightedPrize() {
         const probabilities = [
-          { index: 0, prob: 1 }, { index: 1, prob: 5 }, { index: 2, prob: 3 },
-          { index: 3, prob: 8 }, { index: 4, prob: 25 }, { index: 5, prob: 35 },
-          { index: 6, prob: 20 }, { index: 7, prob: 3 }
+          { index: 0, prob: 1 }, // 40%
+          { index: 1, prob: 5 }, // 20%
+          { index: 2, prob: 3 }, // 30%
+          { index: 3, prob: 8 }, // 25%
+          { index: 4, prob: 25 }, // 15%
+          { index: 5, prob: 25 }  // 10%
         ];
         const totalProb = probabilities.reduce((sum, p) => sum + p.prob, 0);
         const random = Math.random() * totalProb;
@@ -436,7 +437,7 @@
 
       _showResult(prize) {
         const discountValue = prize.label.match(/\d+/)[0];
-        const prizeMessage = prize.id === 'discount_50'
+        const prizeMessage = prize.id === 'discount_40'
           ? `🎊 ¡Premio Mayor! Has ganado un ${discountValue}% de descuento!`
           : `¡Has ganado un ${discountValue}% de descuento!`;
         
